@@ -8,6 +8,12 @@ class Home extends StatelessWidget {
   final TextEditingController ageEditingController = TextEditingController();
   final TextEditingController salaryEditingController = TextEditingController();
 
+  void _clearFields() {
+    nameEditingController.clear();
+    ageEditingController.clear();
+    salaryEditingController.clear();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -56,12 +62,16 @@ class Home extends StatelessWidget {
                   foregroundColor: Colors.white,
                 ),
                 onPressed: () {
+                  // Show Snackbar
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       backgroundColor: Colors.green,
                       content: Text('Employee Added Successfully!'),
                     ),
                   );
+
+                  // Clear all text fields
+                  _clearFields();
                 },
                 child: Text('Add Employee'),
               )
